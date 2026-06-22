@@ -1,276 +1,614 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Metala Saúde | Sessão 03 · Infográfico Estratégico</title>
-    <!-- Tailwind CSS CDN -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Executivo de Mentoria - Metala Saúde</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js CDN (Canvas exclusivo) -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <!-- Fonte Plus Jakarta Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-        body { background: #f0f4f9; }
-        .glass-card { background: rgba(255,255,255,0.92); backdrop-filter: blur(2px); }
-        .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 25px -12px rgba(0,0,0,0.15); }
-        .gradient-header { background: linear-gradient(135deg, #0b1120 0%, #1a2a3a 100%); }
-        .badge-pill { border-radius: 9999px; padding: 0.2rem 0.8rem; font-weight: 500; font-size: 0.7rem; }
-        .animate-fade { animation: fadeUp 0.5s ease forwards; }
-        @keyframes fadeUp { 0% { opacity:0; transform: translateY(10px); } 100% { opacity:1; transform: translateY(0); } }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .smooth-shadow { box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08); }
     </style>
 </head>
-<body class="antialiased">
+<body class="text-slate-800 antialiased p-4 md:p-8 space-y-12">
 
-    <!-- ========== HEADER ========== -->
-    <header class="gradient-header text-white shadow-2xl relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"white\"%3E%3Cpath d=\"M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83\" stroke-width=\"1.5\"/%3E%3C/svg%3E')] bg-repeat opacity-20"></div>
-        <div class="max-w-7xl mx-auto px-6 py-8 md:py-12 relative z-10">
-            <div class="flex flex-wrap justify-between items-center gap-4">
-                <div>
-                    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight">Metala<span class="text-blue-300"> Saúde</span></h1>
-                    <div class="flex flex-wrap gap-3 mt-3 text-sm">
-                        <span class="bg-slate-700/60 rounded-full px-4 py-1 backdrop-blur-sm">📅 Sessão 01: 25/03/2026</span>
-                        <span class="bg-slate-700/60 rounded-full px-4 py-1 backdrop-blur-sm">📅 Sessão 02: 02/04/2026</span>
-                        <span class="bg-blue-700/70 rounded-full px-4 py-1 backdrop-blur-sm font-mono">📅 Sessão 03: 08/05/2026</span>
-                        <span class="bg-emerald-700/70 rounded-full px-4 py-1">🧬 Ablatron · Nanoeletrodo</span>
-                        <span class="bg-amber-600/70 rounded-full px-4 py-1">⚠️ Risco Execução / Dependência CEO</span>
-                    </div>
-                    <p class="max-w-3xl mt-4 text-blue-100 text-sm md:text-base leading-relaxed">⏺ Evolução estrutural: clareza financeira (R$3M em editais), reformulação dos times de P&D, primeiros sinais de mercado com demanda espontânea e início da reflexão sobre <strong class="font-bold">Pesquisa como Serviço (RAS)</strong>. Atraso crítico na meta Start BSB (tumor sólido) ainda persiste.</p>
-                </div>
-                <div class="bg-slate-800/50 rounded-2xl p-4 text-center border border-white/20 shadow-xl">
-                    <div class="text-3xl font-black">R$3M+</div>
-                    <div class="text-[10px] uppercase tracking-wider">Editais captados</div>
-                </div>
-            </div>
-        </div>
-    </header>
+    <div class="max-w-7xl mx-auto space-y-12">
 
-    <main class="max-w-7xl mx-auto px-6 py-10 md:py-14">
-
-        <!-- LINHA 1: Gráficos de Evolução por Área + Radar de Avanço (Chart.js) -->
-        <div class="grid md:grid-cols-2 gap-8 mb-16">
-            <!-- Gráfico de barras: Evolução Sessão 02 → Sessão 03 por agente -->
-            <div class="bg-white rounded-3xl shadow-xl p-6 card-hover">
-                <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">📊 Evolução Estratégica (S02 → S03)</h2>
-                <p class="text-xs text-gray-500 mb-4">Comparativo de maturidade por área (0-10)</p>
-                <canvas id="evolutionBarChart" width="400" height="300" style="max-width:100%; height:auto;"></canvas>
-                <div class="mt-3 text-center text-xs text-gray-500">Fonte: Análise Sessão 03 · Clareza financeira e estrutura de times evoluíram; plano de caixa ainda pendente.</div>
-            </div>
-
-            <!-- Gráfico de rosca: Distribuição dos recursos captados -->
-            <div class="bg-white rounded-3xl shadow-xl p-6 card-hover">
-                <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">💰 Distribuição dos Editais (R$ ~3M)</h2>
-                <p class="text-xs text-gray-500 mb-4">Recursos captados / previstos</p>
-                <canvas id="resourcesDonutChart" width="400" height="300" style="max-width:100%; height:auto;"></canvas>
-                <div class="mt-3 text-xs text-center bg-slate-50 p-2 rounded-xl">⚠️ Dependência exclusiva de subvenção · Risco de "vale da morte" se desembolso atrasar.</div>
-            </div>
-        </div>
-
-        <!-- ========== LINHA 2: PAINEL DOS AGENTES (classificação semântica 3 colunas) ========== -->
-        <div class="mb-16">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-2xl font-extrabold text-slate-800">📋 Diagnóstico por Agentes Especialistas</h2>
-                <span class="text-xs bg-slate-200 px-3 py-1 rounded-full">Sessão 03 · 08/05/2026</span>
-            </div>
-            <div class="grid md:grid-cols-3 gap-7">
-                <!-- COLUNA 1: METAS & AVANÇOS (Produto, Mercado) -->
-                <div class="space-y-5">
-                    <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-3 text-white text-center font-bold shadow-lg">🎯 Avanços & Entregas</div>
-                    <!-- Agente Produto -->
-                    <div class="bg-white rounded-2xl shadow-lg p-5 border-l-8 border-emerald-500 card-hover">
-                        <div class="flex justify-between"><h3 class="font-black text-lg text-emerald-700">🔬 Agente Produto</h3><span class="bg-emerald-100 text-emerald-700 text-[11px] font-bold px-2 py-0.5 rounded-full">Avanço Tático</span></div>
-                        <p class="text-sm text-gray-700 mt-2"><span class="font-semibold">✅ Ablatron:</span> eletrodo com nanotecnologia definido. Protótipo do gerador em desenvolvimento (3 meses, PJs contratados). Parceria com CNPEN/LN Nano para organ-on-a-chip.</p>
-                        <p class="text-xs text-amber-700 mt-2">⚠️ Atenção: pesquisa ainda não está estável; eficácia não validada; dependência de SENAI e chão de fábrica em SP. Risco ANVISA Classe 4.</p>
-                        <div class="mt-3 flex items-center gap-1 text-xs bg-gray-50 p-2 rounded"><span class="font-bold">📌 Recomendação:</span> Documento de 1 página com resultados de ensaios em animais (temperatura, volume, tempo) como evidência.</div>
-                    </div>
-                    <!-- Agente Mercado -->
-                    <div class="bg-white rounded-2xl shadow-lg p-5 border-l-8 border-indigo-500 card-hover">
-                        <div class="flex justify-between"><h3 class="font-black text-lg text-indigo-700">📈 Agente Mercado</h3><span class="bg-indigo-100 text-indigo-700 text-[11px] font-bold px-2 py-0.5 rounded-full">Sinal de Mercado</span></div>
-                        <p class="text-sm text-gray-700 mt-2">✅ <strong>Demanda espontânea:</strong> laboratório de virologia da UnB (teste rápido para suínos). Começa a considerar modelo <strong>Pesquisa como Serviço (RAS)</strong>, inspirado na Pipa Ensaios.</p>
-                        <p class="text-xs text-red-600 mt-1">❗ ICP não formalizado; nenhuma proposta comercial estruturada; risco de dispersão de foco.</p>
-                        <div class="mt-3 text-xs bg-gray-50 p-2 rounded"><span class="font-bold">🎯 Recomendação:</span> Estruturar proposta comercial para primeiro piloto RAS (virologia) com escopo, prazo e valor.</div>
-                    </div>
-                </div>
-
-                <!-- COLUNA 2: RISCOS & GARGALOS (Finanças, Operações) -->
-                <div class="space-y-5">
-                    <div class="bg-gradient-to-r from-rose-600 to-red-600 rounded-2xl p-3 text-white text-center font-bold shadow-lg">⚠️ Riscos & Atenção Crítica</div>
-                    <!-- Agente Finanças -->
-                    <div class="bg-white rounded-2xl shadow-lg p-5 border-l-8 border-red-500 card-hover">
-                        <div class="flex justify-between"><h3 class="font-black text-lg text-red-600">💰 Agente Finanças</h3><span class="bg-red-100 text-red-700 text-[11px] font-bold px-2 py-0.5 rounded-full">Clareza × Pendência</span></div>
-                        <p class="text-sm text-gray-700 mt-2">✅ 3 editais detalhados: CNPq/SUS (R$1,81M), Tecnova3 (R$557k), Start BSB (R$110k). Total ~R$3M. Estratégia Embrappi (15% equity).</p>
-                        <p class="text-xs text-red-600 mt-1">❗ Plano de uso do caixa NÃO entregue. Mentor alerta: "se você não tem capital, toda sua esteira morreu". Risco cambial (ouro/grafeno) sem hedge.</p>
-                        <div class="mt-3 text-xs bg-gray-50 p-2 rounded"><span class="font-bold">⚠️ Recomendação:</span> Apresentar plano de uso dos R$3M (realizado vs previsto) e cronograma de desembolso 12 meses.</div>
-                    </div>
-                    <!-- Agente Operações -->
-                    <div class="bg-white rounded-2xl shadow-lg p-5 border-l-8 border-orange-500 card-hover">
-                        <div class="flex justify-between"><h3 class="font-black text-lg text-orange-600">⚙️ Agente Operações</h3><span class="bg-orange-100 text-orange-700 text-[11px] font-bold px-2 py-0.5 rounded-full">Execução iniciada</span></div>
-                        <p class="text-sm text-gray-700 mt-2">✅ Bancada eletrônica montada (Tecnova3). Parcerias: CNPEN/LN Nano (organ-on-a-chip), SENAI (metalurgia), chão de fábrica SP.</p>
-                        <p class="text-xs text-amber-700 mt-1">⏳ Gargalo logístico: desembaraço aduaneiro (lead time importação). Comunicação entre equipes informal, centralizada na fundadora.</p>
-                        <div class="mt-3 text-xs bg-gray-50 p-2 rounded"><span class="font-bold">📌 Recomendação:</span> Cronograma de importações 6 meses, com plano de contingência para atrasos.</div>
-                    </div>
-                </div>
-
-                <!-- COLUNA 3: PESSOAS, PROCESSOS & PRESTAÇÃO DE CONTAS -->
-                <div class="space-y-5">
-                    <div class="bg-gradient-to-r from-purple-600 to-fuchsia-700 rounded-2xl p-3 text-white text-center font-bold shadow-lg">📌 Estrutura & Compliance</div>
-                    <!-- Agente Pessoas -->
-                    <div class="bg-white rounded-2xl shadow-lg p-5 border-l-8 border-purple-500 card-hover">
-                        <div class="flex justify-between"><h3 class="font-black text-lg text-purple-700">👥 Agente Pessoas</h3><span class="bg-purple-100 text-purple-700 text-[11px] font-bold px-2 py-0.5 rounded-full">Reformulação</span></div>
-                        <p class="text-sm text-gray-700 mt-2">✅ Times estruturados: Ciência da Vida (7 bolsistas), Síntese (2), Divulgação (3), Tecnologia (PJs). Ludmila agora participa reuniões de mentoria.</p>
-                        <p class="text-xs text-amber-700 mt-1">⚠️ Dependência crítica da fundadora (perfil técnico, não executivo). Bolsistas maioria, sem vínculo formal.</p>
-                        <div class="mt-3 text-xs bg-gray-50 p-2 rounded"><span class="font-bold">🎯 Recomendação:</span> Trazer membro operacional para próxima reunião e avaliar delegação.</div>
-                    </div>
-                    <!-- Agente Prestação de Contas (Start BSB) -->
-                    <div class="bg-white rounded-2xl shadow-lg p-5 border-l-8 border-amber-600 card-hover">
-                        <div class="flex justify-between"><h3 class="font-black text-lg text-amber-700">📋 Prestação de Contas</h3><span class="bg-amber-100 text-amber-700 text-[11px] font-bold px-2 py-0.5 rounded-full">Edital Start BSB</span></div>
-                        <p class="text-sm text-gray-700 mt-2">✅ Meta 1 (design chip): 90% concluído. ⏳ Meta 2 (tumor sólido, prazo 28/02/2026): em atraso ("setup bancada").</p>
-                        <p class="text-xs text-red-600 mt-1">❗ Risco: incompatibilidade rubrica consultores externos (FAPDF). Alerta regularidade fiscal nov/2026. Risco de glosa.</p>
-                        <div class="mt-3 text-xs bg-gray-50 p-2 rounded"><span class="font-bold">📄 Recomendação:</span> Relatório de execução com justificativa formal do atraso, evidências do chip e confirmação por escrito da FAPDF sobre rubrica.</div>
-                    </div>
+        <header class="bg-[#0f172a] text-white p-8 md:p-10 rounded-3xl shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-8 relative overflow-hidden">
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-[#2563eb] rounded-full opacity-30 blur-3xl"></div>
+            <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-[#10b981] rounded-full opacity-20 blur-3xl"></div>
+            
+            <div class="z-10 w-full md:w-2/3">
+                <div class="inline-block bg-[#2563eb] text-white text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">Healthtech / Deeptech</div>
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">Metala Saúde</h1>
+                <p class="text-slate-300 font-medium text-lg mb-6">Relatório de Evolução e Direcionamento Estratégico</p>
+                
+                <div class="flex flex-wrap gap-2 text-xs md:text-sm">
+                    <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-slate-400">Sessão 01: 25/03/26</span>
+                    <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-slate-400">Sessão 02: 02/04/26</span>
+                    <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-slate-400">Sessão 03: 08/05/26</span>
+                    <span class="bg-[#2563eb] border border-[#2563eb] text-white px-3 py-1.5 rounded-full font-bold shadow-lg">Sessão 04: 22/06/26</span>
                 </div>
             </div>
 
-            <!-- SÍNTESE CEO (integrada com painel de avanço) -->
-            <div class="mt-10 bg-gradient-to-r from-slate-800 to-slate-900 rounded-3xl shadow-2xl p-6 text-white">
-                <div class="flex flex-wrap justify-between items-start gap-4">
-                    <div class="max-w-2xl">
-                        <span class="text-xs uppercase tracking-wider text-blue-300">AGENTE CEO – ORQUESTRADOR</span>
-                        <h3 class="text-2xl font-bold mt-1">Visão Integrada · Sessão 03</h3>
-                        <p class="text-gray-200 text-sm mt-2 leading-relaxed">Metala avançou em <strong>clareza financeira (R$3M mapeados)</strong>, <strong>organização de times</strong> e captação de <strong>sinais de mercado</strong> (demanda espontânea RAS). Pivot para Pesquisa como Serviço começa a ser testado. Contudo, <span class="text-amber-300">meta crítica do Start BSB segue em atraso</span>, plano de caixa não entregue e a dependência da fundadora permanece o maior risco de execução.</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3 bg-black/30 p-4 rounded-2xl">
-                        <div><span class="text-emerald-300 font-bold">▲ Clareza financeira</span><div class="text-xs">Média → Alta</div></div>
-                        <div><span class="text-amber-300">◼ Plano caixa</span><div class="text-xs">Pendente</div></div>
-                        <div><span class="text-emerald-300">▲ Organização times</span><div class="text-xs">Estruturado</div></div>
-                        <div><span class="text-amber-300">⚠️ Atraso Meta 2</span><div class="text-xs">Start BSB em risco</div></div>
-                    </div>
+            <div class="flex flex-col gap-4 z-10 w-full md:w-1/3">
+                <div class="flex justify-between items-center bg-slate-800/80 backdrop-blur-md px-6 py-4 rounded-2xl border border-slate-700">
+                    <span class="text-slate-300 font-medium uppercase tracking-wider text-xs">Maturidade</span>
+                    <span class="text-[#10b981] font-black text-2xl">TRL 5</span>
                 </div>
-                <div class="mt-4 text-sm text-gray-300 border-t border-white/20 pt-3">🎯 Tema crítico Prestação de Contas: atraso na validação de tumor sólido em organ-on-a-chip (prazo 28/02/2026) + incompatibilidade de rubrica para consultores. Risco real de glosa no edital Start BSB.</div>
-            </div>
-        </div>
-
-        <!-- ========== LINHA 2.5: PRESTAÇÃO DE CONTAS DETALHADA (OBRIGATÓRIO) ========== -->
-        <div class="mb-16">
-            <div class="bg-gradient-to-r from-indigo-900 via-purple-800 to-indigo-900 rounded-3xl shadow-xl overflow-hidden">
-                <div class="bg-white/10 backdrop-blur-sm p-6">
-                    <div class="flex flex-wrap justify-between items-center border-b border-white/20 pb-3">
-                        <div class="flex items-center gap-2"><span class="text-3xl">📋</span><h3 class="text-xl font-extrabold text-white">Agente Prestação de Contas · Start BSB (Edital 10/2025)</h3><span class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">📌 Prazo crítico vencido</span></div>
-                        <span class="text-amber-300 text-xs font-mono">Subvenção: R$110k + contrapartida</span>
-                    </div>
-                    <!-- Grid 4 colunas: metas, riscos, avanços, ações -->
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mt-6 text-sm">
-                        <div class="bg-black/20 p-4 rounded-xl"><div class="font-bold text-emerald-300 flex items-center gap-1">📌 Metas em Andamento</div><ul class="mt-2 space-y-1 text-gray-100 text-xs"><li>✓ Design chip organ-on-a-chip: 90% concluído</li><li>⏳ Validar tumor sólido (prazo 28/02/2026): <span class="text-red-300">EM ATRASO</span> (setup bancada)</li><li>⚙️ Adaptar NANOTHERM para microfluídica (prazo 30/06/2026)</li></ul></div>
-                        <div class="bg-black/20 p-4 rounded-xl"><div class="font-bold text-red-300 flex items-center gap-1">❗ Riscos de Cumprimento</div><ul class="mt-2 space-y-1 text-gray-100 text-xs"><li>❗ Incompatibilidade rubrica para consultores externos (FAPDF)</li><li>❗ Atraso insumos importados pode impactar validação</li><li>❗ Alerta regularidade fiscal: novembro 2026</li><li>❗ Possível glosa por não cumprimento da Meta 2</li></ul></div>
-                        <div class="bg-black/20 p-4 rounded-xl"><div class="font-bold text-blue-300 flex items-center gap-1">▲ Avanços vs Sessão Anterior</div><ul class="mt-2 space-y-1 text-gray-100 text-xs"><li>▲ Design do chip evoluiu para 90%</li><li>▲ Detalhamento de custos para FAPDF</li><li>▲ Parceria CNPEN/LN Nano consolida organ-on-chip</li><li>▲ Prazo da Meta 1 parcialmente cumprido</li></ul></div>
-                        <div class="bg-black/20 p-4 rounded-xl"><div class="font-bold text-purple-300 flex items-center gap-1">📄 Ações Recomendadas</div><ul class="mt-2 space-y-1 text-gray-100 text-xs"><li>📄 Relatório técnico justificando atraso da meta fevereiro</li><li>🔐 Confirmar por escrito com FAPDF uso de consultores externos</li><li>📂 Evidências fotográficas/laboratoriais do chip</li><li>📅 Reprogramar cronograma de validação de tumor sólido</li></ul></div>
-                    </div>
-                    <!-- Tema Crítico Destacado -->
-                    <div class="mt-5 bg-slate-900/70 rounded-xl p-4 border-l-4 border-amber-400">
-                        <p><span class="text-amber-300 font-bold">🎯 TEMA CRÍTICO:</span> <span class="text-gray-200">Meta 2 (tumor sólido em organ-on-a-chip) não cumprida no prazo de 28/02/2026 — ainda em fase de setup bancada. Risco de reprovação na prestação de contas do Start BSB. Incompatibilidade de rubrica para consultores externos não resolvida.</span></p>
-                        <p class="text-gray-300 text-xs mt-2">🔹 Subvenção condicionada à entrega de marcos: atraso pode impactar desembolso.</p>
-                    </div>
-                    <div class="mt-4 bg-slate-800/40 p-3 rounded-xl italic text-gray-200 text-sm">→ Recomendação Final do Agente: "Apresentar relatório de execução com justificativa formal do atraso, evidências laboratoriais do chip, e confirmação da FAPDF sobre a rubrica de consultores para evitar glosa."</div>
+                <div class="flex justify-between items-center bg-[#ef4444]/20 backdrop-blur-md px-6 py-4 rounded-2xl border border-[#ef4444]/50">
+                    <span class="text-[#ef4444] font-medium uppercase tracking-wider text-xs">Risco Operacional</span>
+                    <span class="text-white bg-[#ef4444] px-3 py-1 rounded-lg font-bold text-sm animate-pulse flex items-center gap-2">
+                        <span>⚠️</span> ALTO
+                    </span>
                 </div>
             </div>
-        </div>
+        </header>
 
-        <!-- LINHA 3: PIVOT ESTRATÉGICO (Modelo RAS sendo considerado) -->
-        <div class="bg-white rounded-3xl shadow-xl p-8 mb-16">
-            <h2 class="text-2xl font-bold text-slate-800 text-center mb-6">🔄 Evolução do Modelo de Negócio: Insumo → Pesquisa como Serviço (RAS)</h2>
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-                <div class="bg-slate-100 p-5 rounded-2xl text-center w-full md:w-5/12 shadow-md border-t-4 border-gray-400">
-                    <div class="font-black text-gray-600">SESSÃO 02 (Abril/2026)</div>
-                    <div class="text-md font-bold mt-2">🧪 Venda de insumo / RaaS conceitual</div>
-                    <p class="text-xs text-gray-500">primeira ideação de serviço, mas sem proposta comercial.</p>
-                </div>
-                <div class="text-3xl text-blue-600 font-bold hidden md:block">➡️</div>
-                <div class="bg-blue-50 p-5 rounded-2xl text-center w-full md:w-5/12 shadow-md border-t-4 border-blue-600">
-                    <div class="font-black text-blue-800">SESSÃO 03 (Maio/2026)</div>
-                    <div class="text-md font-bold mt-2">🔬 Pesquisa como Serviço (RAS) · Demanda virologia</div>
-                    <p class="text-xs text-gray-700">Modelo inspirado na Pipa Ensaios, validação por projeto. Oportunidade concreta com teste para suínos.</p>
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="glass-card p-8 rounded-3xl smooth-shadow border border-slate-100 flex flex-col">
+                <h3 class="text-xl font-bold text-slate-900 mb-1">Evolução de Maturidade (TRL)</h3>
+                <p class="text-sm text-slate-500 mb-6">Progressão tecnológica validada por sessão</p>
+                <div class="flex-grow relative w-full min-h-[250px]">
+                    <canvas id="trlChart"></canvas>
                 </div>
             </div>
-            <div class="mt-5 text-center text-xs text-gray-500 bg-amber-50 p-3 rounded-xl">⚠️ Desafio: estruturar proposta comercial, formalizar ICP e evitar dispersão do foco em ablação oncológica.</div>
-        </div>
 
-        <!-- LINHA 4: PLANO DE AÇÃO PARA PRÓXIMA SESSÃO -->
-        <div class="grid md:grid-cols-3 gap-8 mb-12">
-            <div class="bg-white shadow-xl rounded-3xl p-6 border-b-4 border-red-500 card-hover">
-                <div class="flex justify-between"><span class="text-red-600 font-black text-sm">🔥 PRIORIDADE 0</span><span class="text-2xl">📊</span></div>
-                <h3 class="font-extrabold text-xl mt-2">Financeiro · Plano de Caixa</h3>
-                <p class="text-gray-600 text-sm mt-2">Apresentar plano de uso dos R$3M (realizado vs previsto por edital) e cronograma de desembolso para 12 meses, identificando mês de exaustão.</p>
-                <div class="mt-4 text-xs font-mono text-red-600">Meta: evitar vale da morte</div>
+            <div class="glass-card p-8 rounded-3xl smooth-shadow border border-slate-100 flex flex-col">
+                <h3 class="text-xl font-bold text-slate-900 mb-1">Alocação de Recursos Captados</h3>
+                <p class="text-sm text-slate-500 mb-6">Distribuição das subvenções (~R$ 2.47M)</p>
+                <div class="flex-grow relative w-full flex justify-center min-h-[250px]">
+                    <canvas id="resourceChart"></canvas>
+                </div>
             </div>
-            <div class="bg-white shadow-xl rounded-3xl p-6 border-b-4 border-blue-500 card-hover">
-                <div class="flex justify-between"><span class="text-blue-600 font-black text-sm">📌 COMERCIAL</span><span class="text-2xl">🤝</span></div>
-                <h3 class="font-extrabold text-xl mt-2">Proposta Piloto RAS</h3>
-                <p class="text-gray-600 text-sm mt-2">Estruturar proposta comercial para primeiro piloto de Pesquisa como Serviço (laboratório virologia) com escopo, prazo, valor e modelo de compartilhamento de risco.</p>
-                <div class="mt-4 text-xs text-gray-500">🎯 ICP e validação de mercado</div>
-            </div>
-            <div class="bg-white shadow-xl rounded-3xl p-6 border-b-4 border-emerald-500 card-hover">
-                <div class="flex justify-between"><span class="text-emerald-600 font-black text-sm">📋 PRESTAÇÃO CONTAS</span><span class="text-2xl">📂</span></div>
-                <h3 class="font-extrabold text-xl mt-2">Relatório Start BSB</h3>
-                <p class="text-gray-600 text-sm mt-2">Entregar relatório de execução com status de cada meta, justificativa formal do atraso da Meta 2, evidências laboratoriais e confirmação da FAPDF sobre consultores.</p>
-                <div class="mt-4 text-xs text-amber-700">⚠️ Evitar glosa do edital</div>
-            </div>
-        </div>
+        </section>
 
-        <!-- Pergunta Estratégica (CEO) -->
-        <div class="bg-slate-900 rounded-3xl shadow-2xl p-6 text-white flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-3"><span class="text-3xl">🧠</span><span class="font-bold text-lg">Pergunta Estratégica (Melissa):</span></div>
-            <p class="text-gray-200 max-w-2xl text-sm italic">"Como equilibrar a execução das metas atrasadas do Start BSB com a exploração do novo modelo de Pesquisa como Serviço (RAS) sem dispersar o foco da tecnologia principal (Ablatron)?"</p>
-        </div>
+        <section class="space-y-8">
+            <div class="px-2 border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-extrabold text-slate-900">Painel de Especialistas</h2>
+                <p class="text-slate-500 mt-2">Avaliação multidimensional do negócio (Sessão 04)</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="bg-[#f0fdf4] rounded-3xl smooth-shadow border border-[#bbf7d0] overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-[#10b981] to-[#059669] p-5 text-white font-bold text-lg flex items-center gap-2">
+                        <span>🚀</span> Metas & Avanços
+                    </div>
+                    <div class="p-6 space-y-6 flex-grow">
+                        
+                        <div class="space-y-3 bg-white p-5 rounded-2xl border border-[#d1fae5] shadow-sm">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-extrabold text-[#065f46] text-lg">Agente Mercado</h4>
+                                <span class="bg-[#d1fae5] text-[#065f46] text-[10px] uppercase tracking-wider px-2 py-1 rounded-md font-bold">Validação Forte</span>
+                            </div>
+                            <p class="text-sm text-slate-700"><span class="font-bold text-slate-900">Fortalezas:</span> Dor real identificada na indústria oncológica (ANS/CONITEC) para múltiplas terapias ablativas.</p>
+                            <p class="text-sm text-slate-700"><span class="font-bold text-slate-900">Risco:</span> ICP carece de clareza na capacidade de pagamento vs. uso de incentivo fiscal.</p>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm mt-3 flex gap-2 items-start">
+                                <span>🎯</span>
+                                <span class="text-slate-700"><strong>Ação:</strong> Mapear perfil tributário (Lei do Bem) de duas empresas prospectadas.</span>
+                            </div>
+                        </div>
 
-        <div class="mt-12 text-center text-gray-400 text-xs border-t pt-6">
-            <p>Metala Saúde · Sessão 03 (08/05/2026) · Análise de evolução com Chart.js · Tooltips com multiline handling · Dados extraídos do relatório de mentoria</p>
-            <p class="mt-1">🔬 Próximos passos: Plano de caixa, Acordo RAS, Regularização metas Start BSB</p>
-        </div>
-    </main>
+                        <div class="space-y-3 bg-white p-5 rounded-2xl border border-[#d1fae5] shadow-sm">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-extrabold text-[#065f46] text-lg">Agente Produto</h4>
+                                <span class="bg-[#d1fae5] text-[#065f46] text-[10px] uppercase tracking-wider px-2 py-1 rounded-md font-bold">Pivot RaaS</span>
+                            </div>
+                            <p class="text-sm text-slate-700"><span class="font-bold text-slate-900">Fortalezas:</span> Transição para serviço (RaaS) conectada à validação em bancada.</p>
+                            <p class="text-sm text-slate-700"><span class="font-bold text-slate-900">Risco:</span> Dispersão de foco tentando validar muitas técnicas e abandonando o Ablatron.</p>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm mt-3 flex gap-2 items-start">
+                                <span>🎯</span>
+                                <span class="text-slate-700"><strong>Ação:</strong> Desenhar escopo restrito do 1º piloto de RaaS.</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 bg-white p-5 rounded-2xl border border-[#d1fae5] shadow-sm">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-extrabold text-[#065f46] text-lg">Agente Operações</h4>
+                                <span class="bg-[#d1fae5] text-[#065f46] text-[10px] uppercase tracking-wider px-2 py-1 rounded-md font-bold">Gargalos</span>
+                            </div>
+                            <p class="text-sm text-slate-700"><span class="font-bold text-slate-900">Fortalezas:</span> Importações OK; bancada pronta; mapeamento ativo de chãos de fábrica (Simatec, DWI).</p>
+                            <p class="text-sm text-slate-700"><span class="font-bold text-slate-900">Risco:</span> Prazo exíguo (junho) para o edital FINEP; comunicações dependem apenas da CEO.</p>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm mt-3 flex gap-2 items-start">
+                                <span>🎯</span>
+                                <span class="text-slate-700"><strong>Ação:</strong> Formalizar e definir parceiro principal para a FINEP.</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="bg-[#fef2f2] rounded-3xl smooth-shadow border border-[#fecaca] overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-[#ef4444] to-[#b91c1c] p-5 text-white font-bold text-lg flex items-center gap-2">
+                        <span>⚠️</span> Riscos & Atenção
+                    </div>
+                    <div class="p-6 space-y-6 flex-grow">
+                        
+                        <div class="space-y-3 bg-white p-5 rounded-2xl border border-[#fecaca] shadow-sm">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-extrabold text-[#991b1b] text-lg">Agente Finanças</h4>
+                                <span class="bg-[#fee2e2] text-[#991b1b] text-[10px] uppercase tracking-wider px-2 py-1 rounded-md font-bold">Crítico</span>
+                            </div>
+                            <p class="text-sm text-slate-700"><span class="font-bold text-slate-900">Fortalezas:</span> Início da compilação de notas para conciliação bancária.</p>
+                            <p class="text-sm text-slate-700"><span class="font-bold text-slate-900">Risco Extremo:</span> O Plano de Caixa gerencial é cobrado desde a Sessão 01 e não foi entregue. Imaturidade administrativa crônica para um volume de R$ 3M.</p>
+                            <div class="bg-[#fef2f2] p-3 rounded-xl border border-[#fecaca] text-sm mt-3 flex gap-2 items-start">
+                                <span>⚠️</span>
+                                <span class="text-[#991b1b] font-medium"><strong>Ação:</strong> Apresentar a projeção de queima de caixa (burn rate) dos próximos 6 a 12 meses.</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="bg-[#fffbeb] rounded-3xl smooth-shadow border border-[#fde68a] overflow-hidden flex flex-col">
+                    <div class="bg-gradient-to-r from-[#f59e0b] to-[#d97706] p-5 text-white font-bold text-lg flex items-center gap-2">
+                        <span>📌</span> Pendências & Cultura
+                    </div>
+                    <div class="p-6 space-y-6 flex-grow">
+                        
+                        <div class="space-y-3 bg-white p-5 rounded-2xl border border-[#fde68a] shadow-sm">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-extrabold text-[#92400e] text-lg">Agente Pessoas</h4>
+                                <span class="bg-[#fef3c7] text-[#92400e] text-[10px] uppercase tracking-wider px-2 py-1 rounded-md font-bold">Liderança</span>
+                            </div>
+                            <p class="text-sm text-slate-700"><span class="font-bold text-slate-900">Fortalezas:</span> Membro da equipe (Ludimilla) passa a assumir interlocução administrativa (planilhas FAPDF).</p>
+                            <p class="text-sm text-slate-700"><span class="font-bold text-slate-900">Risco:</span> CEO segue engarrafando decisões. Equipe técnica inexperiente demonstrou despreparo de postura em evento de ecossistema.</p>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm mt-3 flex gap-2 items-start">
+                                <span>📌</span>
+                                <span class="text-slate-700"><strong>Ação:</strong> Criar um "pitch de bolso" para treinar a postura da equipe em representações externas.</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="bg-[#0f172a] text-white rounded-3xl p-8 smooth-shadow border border-slate-700 flex flex-col md:flex-row gap-8 items-center relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-64 h-64 bg-[#2563eb] rounded-full opacity-10 blur-3xl pointer-events-none"></div>
+                <div class="w-20 h-20 bg-gradient-to-br from-[#2563eb] to-[#1e40af] rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg border border-[#3b82f6]/50 z-10">
+                    <span class="text-4xl">👔</span>
+                </div>
+                <div class="z-10">
+                    <h3 class="text-2xl font-extrabold text-white mb-2">Síntese CEO: O Momento de Inflexão</h3>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        A Metala vive um choque positivo ao validar o pivô para "Pesquisa como Serviço", mas esbarra violentamente no passivo de gestão administrativa. A descoberta do atraso na Meta 2 (tumor sólido) demanda ação corretiva cirúrgica para não afundar o relacionamento com a FAPDF.
+                    </p>
+                    <div class="flex flex-wrap gap-4 text-sm font-medium">
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#10b981]"></span> Operações & Mercado (Avanço)</div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#f59e0b]"></span> Finanças (Avanço Parcial)</div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#ef4444]"></span> Pessoas (Retrocesso)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-8">
+            <div class="bg-white rounded-3xl smooth-shadow overflow-hidden border border-violet-100">
+                
+                <div class="bg-gradient-to-r from-violet-700 to-indigo-900 text-white p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                    <div class="flex items-center gap-4">
+                        <div class="p-3 bg-white/10 rounded-xl backdrop-blur-sm border border-white/20">
+                            <span class="text-3xl block">📋</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-extrabold tracking-tight">Agente Prestação de Contas</h2>
+                            <p class="text-violet-200 mt-1 font-medium">Aderência ao Edital e Conformidade</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-3 items-end w-full md:w-auto">
+                        <span class="bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm text-center w-full md:w-auto">
+                            Edital StartBSB · Subvenção Econômica
+                        </span>
+                        <span class="bg-red-500 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg animate-pulse w-full md:w-auto">
+                            <span>🔴</span> Prazo Crítico Atingido
+                        </span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+                    
+                    <div class="p-8 bg-slate-50/30 hover:bg-slate-50 transition-colors">
+                        <h4 class="font-extrabold text-slate-800 mb-5 flex items-center gap-2 text-sm uppercase tracking-wider">
+                            <span class="text-blue-500">⏳</span> Metas em Andamento
+                        </h4>
+                        <ul class="space-y-4 text-sm text-slate-600 font-medium">
+                            <li class="flex gap-3">
+                                <span class="text-blue-500 mt-0.5">▪</span> 
+                                Adaptação do protótipo microfluídico (Prazo original: 30/06/2026)
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-8 bg-red-50/30 hover:bg-red-50 transition-colors">
+                        <h4 class="font-extrabold text-slate-800 mb-5 flex items-center gap-2 text-sm uppercase tracking-wider">
+                            <span class="text-red-500">❗</span> Riscos de Cumprimento
+                        </h4>
+                        <ul class="space-y-4 text-sm text-slate-600 font-medium">
+                            <li class="flex gap-3 items-start">
+                                <span class="text-red-500 mt-0.5">▪</span> 
+                                Atraso Meta 2 (Tumor Sólido): Data contratual apontou vencimento em 28/02/2026.
+                            </li>
+                            <li class="flex gap-3 items-start">
+                                <span class="text-red-500 mt-0.5">▪</span> 
+                                Risco altíssimo de glosa pela ausência de retificação prévia.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-8 bg-emerald-50/30 hover:bg-emerald-50 transition-colors">
+                        <h4 class="font-extrabold text-slate-800 mb-5 flex items-center gap-2 text-sm uppercase tracking-wider">
+                            <span class="text-emerald-500">▲</span> Avanços (vs. Sessão 03)
+                        </h4>
+                        <ul class="space-y-4 text-sm text-slate-600 font-medium">
+                            <li class="flex gap-3 items-start">
+                                <span class="text-emerald-500 mt-0.5">▪</span> 
+                                O erro/atraso contratual foi finalmente reconhecido e discutido.
+                            </li>
+                            <li class="flex gap-3 items-start">
+                                <span class="text-emerald-500 mt-0.5">▪</span> 
+                                Reunião agendada com gestora FAPDF (Juliana Kraus).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-8 bg-violet-50/30 hover:bg-violet-50 transition-colors">
+                        <h4 class="font-extrabold text-slate-800 mb-5 flex items-center gap-2 text-sm uppercase tracking-wider">
+                            <span class="text-violet-600">🛠️</span> Ações Recomendadas
+                        </h4>
+                        <ul class="space-y-4 text-sm text-slate-600 font-medium">
+                            <li class="flex gap-3 items-start">
+                                <span class="text-violet-600 mt-0.5">📄</span> 
+                                Agendar reunião individual com a FAPDF.
+                            </li>
+                            <li class="flex gap-3 items-start">
+                                <span class="text-violet-600 mt-0.5">🔐</span> 
+                                Elaborar ofício técnico justificando atraso para reprogramação.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-[#0f172a] text-white p-8">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-[#ef4444] font-black uppercase tracking-widest text-xs bg-[#ef4444]/20 px-2 py-1 rounded">Risco Documental Extremo</span>
+                            </div>
+                            <p class="text-slate-300 font-medium leading-relaxed">
+                                A Meta "Validar a presença de tumor sólido no organ-on-a-chip" consta no Resumo do Projeto com vencimento em <span class="text-white font-bold bg-[#ef4444] px-2 py-0.5 rounded mx-1">28-02-2026</span>. A falta de tratativa oficial gera risco de inadimplência imediata.
+                            </p>
+                        </div>
+                        <div class="bg-gradient-to-b from-[#10b981] to-[#047857] p-[1px] rounded-2xl flex-shrink-0 w-full lg:w-auto shadow-xl">
+                            <div class="bg-[#0f172a] px-6 py-4 rounded-2xl flex items-center justify-center gap-3">
+                                <div class="w-10 h-10 bg-[#10b981]/20 rounded-full flex items-center justify-center text-[#10b981]">💰</div>
+                                <div>
+                                    <span class="block text-slate-400 text-[10px] uppercase font-bold tracking-wider">Valor Vinculado</span>
+                                    <span class="block text-white font-bold text-lg">R$ 110.000,00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-6 border-t border-slate-200">
+                    <p class="text-sm text-slate-700 italic font-medium flex gap-3 items-start">
+                        <span class="text-violet-600 font-bold not-italic">→ Recomendação Final:</span> 
+                        Apresentar o resultado da reunião com Juliana Kraus, incluindo o ofício formal solicitando a reprogramação do cronograma da Meta 2 do edital FAPDF.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div class="glass-card rounded-3xl smooth-shadow border border-slate-200 p-8">
+                <h3 class="text-2xl font-extrabold text-slate-900 mb-6">Métricas de Avanço</h3>
+                <div class="space-y-4">
+                    
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div>
+                            <span class="block text-sm font-bold text-slate-800">Modelo de Negócios</span>
+                            <span class="text-xs text-slate-500">RAS (Sessão 03) → Validado (Sessão 04)</span>
+                        </div>
+                        <span class="bg-[#d1fae5] text-[#065f46] text-xs font-bold px-3 py-1 rounded-lg flex items-center gap-1"><span>✅</span> Avanço</span>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div>
+                            <span class="block text-sm font-bold text-slate-800">Operações</span>
+                            <span class="text-xs text-slate-500">Gargalos → Importações Resolvidas</span>
+                        </div>
+                        <span class="bg-[#d1fae5] text-[#065f46] text-xs font-bold px-3 py-1 rounded-lg flex items-center gap-1"><span>✅</span> Avanço</span>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div>
+                            <span class="block text-sm font-bold text-slate-800">Finanças</span>
+                            <span class="text-xs text-slate-500">Valores Macro → Organizando notas</span>
+                        </div>
+                        <span class="bg-[#fef3c7] text-[#92400e] text-xs font-bold px-3 py-1 rounded-lg flex items-center gap-1"><span>⚠️</span> Parcial</span>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div>
+                            <span class="block text-sm font-bold text-slate-800">Gestão de Equipe</span>
+                            <span class="text-xs text-slate-500">Times definidos → Perdidos em Evento</span>
+                        </div>
+                        <span class="bg-[#fee2e2] text-[#991b1b] text-xs font-bold px-3 py-1 rounded-lg flex items-center gap-1"><span>❌</span> Retrocesso</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-[#ef4444] to-[#991b1b] rounded-3xl smooth-shadow p-8 text-white flex flex-col justify-center relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-[150px] leading-none font-black">!</div>
+                <div class="relative z-10">
+                    <div class="bg-white/20 inline-block p-3 rounded-2xl backdrop-blur-md mb-6">
+                        <span class="text-3xl">🗂️</span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-4">Ponto Crítico Não Resolvido</h3>
+                    <div class="bg-black/20 p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
+                        <h4 class="font-bold text-lg text-white mb-2">Plano de Uso do Caixa</h4>
+                        <p class="text-red-100 text-sm leading-relaxed">
+                            A planilha detalhando o fluxo de caixa, o <em>burn rate</em> projetado e o mapeamento de esgotamento dos recursos, cobrada de forma insistente desde a <strong>Sessão 01</strong>, continua sem apresentação. O risco financeiro de descontrole sobre R$ 3M é severo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="space-y-6">
+            <div class="px-2 border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-extrabold text-slate-900">Evolução do Modelo de Negócios</h2>
+                <p class="text-slate-500 mt-2">Pivotagem estratégica baseada em validação de mercado (Sessão 04)</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 bg-white p-10 rounded-3xl smooth-shadow border border-slate-100">
+                
+                <div class="flex-1 w-full bg-slate-50 border border-slate-200 p-8 rounded-3xl text-center relative">
+                    <span class="inline-block bg-slate-200 text-slate-600 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full mb-4">Visão Original</span>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Venda de Produto</h3>
+                    <p class="text-slate-500 text-sm font-medium leading-relaxed max-w-xs mx-auto">
+                        Foco no desenvolvimento final e comercialização do equipamento (Ablatron) e chip microfluídico para intervenção oncológica direta.
+                    </p>
+                </div>
+
+                <div class="text-[#2563eb] text-5xl md:text-6xl font-black rotate-90 md:rotate-0 drop-shadow-md">
+                    &#10132;
+                </div>
+
+                <div class="flex-1 w-full bg-gradient-to-br from-[#eff6ff] to-[#dbeafe] border border-[#bfdbfe] p-8 rounded-3xl text-center shadow-inner relative overflow-hidden">
+                    <div class="absolute -top-4 -right-4 bg-[#2563eb] text-white text-[10px] font-black px-8 py-6 rotate-45 transform origin-bottom-left shadow-lg">NOVO</div>
+                    <span class="inline-block bg-[#2563eb] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full mb-4 shadow-sm">Pivô Atual</span>
+                    <h3 class="text-2xl font-bold text-[#1e3a8a] mb-3">Pesquisa como Serviço (RaaS)</h3>
+                    <p class="text-[#1e40af] text-sm font-medium leading-relaxed max-w-xs mx-auto">
+                        Aproveitamento do setup laboratorial para <strong>validar in vitro</strong> outras técnicas ablativas (Micro-ondas, Eletroporação) para grandes indústrias superarem barreiras da ANS.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="space-y-8 pb-12">
+            <div class="px-2 border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-extrabold text-slate-900">Diretrizes & Próximos Passos</h2>
+                <p class="text-slate-500 mt-2">Plano de ação prioritário definido para a Sessão 05</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="bg-white p-8 rounded-3xl smooth-shadow border border-slate-100 flex flex-col justify-start relative overflow-hidden group hover:border-[#ef4444] transition-colors">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-[#ef4444]"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-[#fef2f2] text-[#991b1b] border border-[#fecaca] text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Prioridade 0</span>
+                        <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center text-xl shadow-sm border border-slate-100">⚠️</div>
+                    </div>
+                    <h4 class="font-extrabold text-xl text-slate-800 mb-3">Retificação Contratual FAPDF</h4>
+                    <p class="text-slate-600 text-sm font-medium leading-relaxed">
+                        Realizar a reunião com Juliana Kraus e protocolar imediatamente a justificativa técnica e o pedido formal de reprogramação da Meta 2 do edital.
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl smooth-shadow border border-slate-100 flex flex-col justify-start relative overflow-hidden group hover:border-[#f59e0b] transition-colors">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-[#f59e0b]"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-[#fffbeb] text-[#92400e] border border-[#fde68a] text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Gestão e Base</span>
+                        <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center text-xl shadow-sm border border-slate-100">💰</div>
+                    </div>
+                    <h4 class="font-extrabold text-xl text-slate-800 mb-3">Entrega do Plano de Caixa</h4>
+                    <p class="text-slate-600 text-sm font-medium leading-relaxed">
+                        Entregar o controle financeiro gerencial detalhado, demonstrando a conciliação do mês anterior e a projeção obrigatória para os próximos 6 meses.
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl smooth-shadow border border-slate-100 flex flex-col justify-start relative overflow-hidden group hover:border-[#2563eb] transition-colors">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-[#2563eb]"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-[#eff6ff] text-[#1e40af] border border-[#bfdbfe] text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Mercado & RaaS</span>
+                        <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center text-xl shadow-sm border border-slate-100">🤝</div>
+                    </div>
+                    <h4 class="font-extrabold text-xl text-slate-800 mb-3">Definição Parceiro FINEP</h4>
+                    <p class="text-slate-600 text-sm font-medium leading-relaxed">
+                        Bater o martelo sobre qual instituição parceira/chão de fábrica (Simatec, DWI ou SENAI) comporá a contrapartida oficial para a submissão FINEP.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-[#0f172a] p-10 md:p-14 rounded-3xl shadow-2xl mt-12 text-center relative overflow-hidden border border-slate-800">
+                <div class="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#2563eb] via-[#0f172a] to-[#0f172a]"></div>
+                
+                <div class="relative z-10 flex flex-col items-center">
+                    <div class="bg-white/10 p-4 rounded-full backdrop-blur-md border border-white/20 mb-6">
+                        <span class="text-3xl block drop-shadow-md">🎯</span>
+                    </div>
+                    <h3 class="text-[#60a5fa] font-black uppercase tracking-widest text-xs md:text-sm mb-6">Pergunta Estratégica do CEO</h3>
+                    <p class="text-2xl md:text-4xl font-semibold text-white max-w-4xl mx-auto leading-tight md:leading-tight">
+                        "Se você fechar o seu primeiro contrato de <span class="text-[#3b82f6] font-extrabold underline decoration-[#3b82f6]/40 underline-offset-8">Pesquisa como Serviço (RaaS)</span> amanhã com uma grande empresa, a Metala possui braços operacionais e maturidade de gestão para executar essa demanda de terceiros <span class="text-[#f87171] font-bold">sem atrasar</span> as entregas obrigatórias do Start BSB e da FINEP?"
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
 
     <script>
-        // Gráfico de barras evolução S02 -> S03 (Produto, Mercado, Finanças, Pessoas, Operações)
-        const barCtx = document.getElementById('evolutionBarChart').getContext('2d');
-        new Chart(barCtx, {
+        // Função robusta para quebrar labels longos em múltiplas linhas
+        function splitLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + words[i].length + 1 <= 16) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // Configuração de Fontes Globais Chart.js
+        Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+        Chart.defaults.color = "#64748b";
+
+        // Gráfico 1: Evolução TRL (Barras)
+        const ctxTrl = document.getElementById('trlChart').getContext('2d');
+        new Chart(ctxTrl, {
             type: 'bar',
             data: {
-                labels: ['Produto', 'Mercado', 'Finanças', 'Pessoas', 'Operações'],
-                datasets: [
-                    { label: 'Sessão 02 (02/04)', data: [6, 4, 3, 4, 5], backgroundColor: '#94a3b8', borderRadius: 8 },
-                    { label: 'Sessão 03 (08/05)', data: [7, 6, 7, 6, 6.5], backgroundColor: '#2563eb', borderRadius: 8 }
-                ]
+                labels: [
+                    splitLabel('Sessão 01 (Ideação)'), 
+                    splitLabel('Sessão 02 (Avanço)'), 
+                    splitLabel('Sessão 03 (Produto)'), 
+                    splitLabel('Sessão 04 (Atual)')
+                ],
+                datasets: [{
+                    label: 'Nível TRL',
+                    data: [3, 4, 4, 5],
+                    backgroundColor: [
+                        'rgba(148, 163, 184, 0.4)', // Slate 400
+                        'rgba(59, 130, 246, 0.5)',  // Blue 500
+                        'rgba(59, 130, 246, 0.5)',  // Blue 500
+                        'rgba(16, 185, 129, 0.9)'   // Emerald 500
+                    ],
+                    borderColor: [
+                        'rgb(148, 163, 184)',
+                        'rgb(59, 130, 246)',
+                        'rgb(59, 130, 246)',
+                        'rgb(5, 150, 105)'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    barPercentage: 0.6
+                }]
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: true,
-                plugins: {
-                    tooltip: { callbacks: { title: (ctx) => { let label = ctx[0].label; return label.length > 16 ? label.split(' ').join('\n') : label; } } },
-                    legend: { position: 'top' }
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 9,
+                        ticks: { stepSize: 1, font: { weight: '600' } },
+                        grid: { borderDash: [4, 4], color: '#f1f5f9' },
+                        border: { display: false }
+                    },
+                    x: {
+                        ticks: { font: { weight: '600', size: 11 } },
+                        grid: { display: false },
+                        border: { display: false }
+                    }
                 },
-                scales: { y: { min: 0, max: 10, title: { display: true, text: 'Maturidade (0-10)' }, stepSize: 1 } }
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#0f172a',
+                        padding: 12,
+                        titleFont: { size: 13, weight: 'bold' },
+                        bodyFont: { size: 14, weight: '600' },
+                        displayColors: false,
+                        callbacks: {
+                            title: function(context) {
+                                let label = context[0].label;
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            },
+                            label: function(context) {
+                                return 'TRL ' + context.raw;
+                            }
+                        }
+                    }
+                }
             }
         });
 
-        // Gráfico de rosca: distribuição recursos editais (R$)
-        const donutCtx = document.getElementById('resourcesDonutChart').getContext('2d');
-        new Chart(donutCtx, {
+        // Gráfico 2: Alocação de Recursos (Rosca)
+        const ctxResource = document.getElementById('resourceChart').getContext('2d');
+        new Chart(ctxResource, {
             type: 'doughnut',
             data: {
-                labels: ['CNPq/SUS (R$1,81M)', 'Tecnova3 (R$557k)', 'Start BSB (R$110k)', 'FINEP previsto (R$5M alvo)'],
-                datasets: [{ data: [1.81, 0.557, 0.110, 5], backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6'], borderWidth: 0 }]
+                labels: [
+                    splitLabel('CNPq/SUS (Aprovado)'), 
+                    splitLabel('Tecnova III (Aprovado)'), 
+                    splitLabel('FAPDF Start BSB')
+                ],
+                datasets: [{
+                    data: [1810480, 557898, 110000],
+                    backgroundColor: [
+                        '#2563eb', // Blue 600
+                        '#0ea5e9', // Sky 500
+                        '#8b5cf6'  // Violet 500
+                    ],
+                    borderWidth: 4,
+                    borderColor: '#ffffff',
+                    hoverOffset: 10
+                }]
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
                 plugins: {
-                    tooltip: { callbacks: { label: (ctx) => `${ctx.label}: R$ ${ctx.raw}M` } },
-                    legend: { position: 'bottom', labels: { font: { size: 10 } } }
-                },
-                cutout: '55%'
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            font: { weight: '600', size: 12 },
+                            usePointStyle: true,
+                            padding: 24,
+                            color: '#334155'
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#0f172a',
+                        padding: 12,
+                        titleFont: { size: 13, weight: 'bold' },
+                        bodyFont: { size: 14, weight: '600' },
+                        callbacks: {
+                            label: function(context) {
+                                let value = context.raw;
+                                return 'R$ ' + value.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+                            },
+                            title: function(context) {
+                                let label = context[0].label;
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                }
             }
         });
     </script>
 </body>
 </html>
+
+```
