@@ -1,349 +1,264 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Metala Saúde · Sessão 05 · Infográfico Interativo</title>
-  <!-- Tailwind + CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chart.js (canvas) -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-  <!-- Plus Jakarta Sans via Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; }
-    .shadow-xl { box-shadow: 0 20px 35px -8px rgba(0,0,0,0.12), 0 8px 12px -6px rgba(0,0,0,0.05); }
-    .rounded-3xl { border-radius: 1.75rem; }
-    .gradient-verde { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
-    .gradient-vermelho { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); }
-    .gradient-laranja { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
-    .gradient-roxo { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); }
-    .bg-azul-escuro { background: #0f172a; }
-    .border-azul-royal { border-color: #2563eb; }
-    .text-azul-royal { color: #2563eb; }
-    .badge-trl { background: #2563eb10; border: 1px solid #2563eb30; color: #1e3a8a; }
-    .card-agente { transition: all 0.2s ease; border: 1px solid #eef2f6; }
-    .card-agente:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -10px rgba(0,0,0,0.1); }
-    .seta-unicode { font-size: 1.8rem; line-height: 1; }
-    .tooltip-multiline { white-space: pre-line; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Relatório de Sessão 06 — Metala Saúde</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Plus Jakarta Sans','system-ui','sans-serif'] } } } };
+</script>
 </head>
-<body class="p-6 md:p-10 text-slate-800">
+<body class="bg-[#f8fafc] text-[#0f172a] font-sans antialiased">
 
-  <!-- CONTAINER PRINCIPAL -->
-  <div class="max-w-7xl mx-auto space-y-10">
+<div class="max-w-6xl mx-auto px-4 py-10">
 
-    <!-- ========== HEADER ========== -->
-    <header class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-slate-100">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-[#0f172a]">⚡ Metala Saúde</h1>
-          <div class="flex flex-wrap items-center gap-3 mt-1 text-sm text-slate-500">
-            <span class="bg-slate-100 px-3 py-1 rounded-full">Sessão 05 · 04/08/2026</span>
-            <span class="bg-slate-100 px-3 py-1 rounded-full">📅 25/03 · 02/04 · 08/05 · 22/06 · 04/08</span>
+  <!-- Header -->
+  <header class="mb-8">
+    <div class="flex flex-wrap items-center gap-3 mb-2">
+      <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#2563eb] text-white">Metala Saúde</span>
+      <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">TRL 4 → 5 · fonte: Perfil-empresa</span>
+      <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">Nível de Risco: Crítico</span>
+    </div>
+    <h1 class="text-3xl md:text-4xl font-extrabold">Relatório de Sessão 06 — 27/08/2026</h1>
+    <p class="text-slate-500 mt-2">Metala Saúde (fundadora Melissa Monteiro) · Mentor: Stenio Diniz · Fontes: transcrição da sessão + relatório S05</p>
+    <div class="mt-4 flex flex-wrap gap-2 items-center">
+      <span class="text-xs text-slate-500 uppercase tracking-wide">Linha do tempo das reuniões:</span>
+      <span class="text-xs px-2 py-1 rounded bg-slate-200 text-slate-600">25/03</span>
+      <span class="text-xs text-slate-400">→</span>
+      <span class="text-xs px-2 py-1 rounded bg-slate-200 text-slate-600">02/04</span>
+      <span class="text-xs text-slate-400">→</span>
+      <span class="text-xs px-2 py-1 rounded bg-slate-200 text-slate-600">08/05</span>
+      <span class="text-xs text-slate-400">→</span>
+      <span class="text-xs px-2 py-1 rounded bg-slate-200 text-slate-600">22/06</span>
+      <span class="text-xs text-slate-400">→</span>
+      <span class="text-xs px-2 py-1 rounded bg-slate-200 text-slate-600">04/08</span>
+      <span class="text-xs text-slate-400">→</span>
+      <span class="text-xs px-2 py-1 rounded bg-[#2563eb] text-white font-bold">27/08</span>
+    </div>
+  </header>
+
+  <!-- Linha 1: gráficos -->
+  <section class="grid md:grid-cols-2 gap-6 mb-8">
+    <div class="bg-white rounded-3xl p-6 shadow-xl border border-slate-100">
+      <h3 class="font-bold mb-1">Evolução TRL</h3>
+      <p class="text-xs text-slate-400 mb-3">Fonte: Perfil-empresa (TRL 4 → caminhando p/ 5)</p>
+      <div class="relative" style="height:230px"><canvas id="chartTrl"></canvas></div>
+    </div>
+    <div class="bg-white rounded-3xl p-6 shadow-xl border border-slate-100">
+      <h3 class="font-bold mb-1">Alocação de Recursos / Riscos</h3>
+      <p class="text-xs text-slate-400 mb-3">Capital captado vs. faturamento próprio (demonstrado)</p>
+      <div class="relative" style="height:230px"><canvas id="chartRecursos"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Linha 2: Painel dos Agentes -->
+  <section class="mb-8">
+    <h2 class="text-xl font-bold mb-4">Painel dos Agentes</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+      <!-- Coluna 1: Metas & Avanços -->
+      <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-100">
+        <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 p-4 text-white">
+          <p class="font-bold text-sm tracking-wide">COLUNA 1 · METAS &amp; AVANÇOS</p>
+        </div>
+        <div class="bg-white p-5 space-y-4">
+          <div>
+            <p class="font-bold text-emerald-700">🎯 Agente Produto</p>
+            <span class="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Avaço na articulação (proposta)</span>
+            <p class="text-sm text-slate-600 mt-1">Proposta recebida da Embrapii de Minas (eletrodo, revestimento Penipan) — ainda sem validação técnica (desenho/custos a definir).</p>
+            <p class="text-xs mt-1"><span class="font-semibold">Recomendação:</span> definir desenho experimental + custos + material (com PI) p/ Catalisa.</p>
           </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="bg-[#0f172a] text-white px-4 py-1.5 rounded-full text-sm font-bold shadow-sm">TRL 5</span>
-          <span class="bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full text-sm font-bold border border-amber-200">Risco Moderado</span>
-        </div>
-      </div>
-      <div class="mt-4 text-sm text-slate-600 border-t border-slate-100 pt-3 flex flex-wrap gap-3">
-        <span>👥 Mentor: Stenio Diniz</span>
-        <span>🧪 CEO: Melissa Monteiro</span>
-        <span>📌 Portfólio: R$ 2,77M · CNPq · Tecnova 3 · Start BSB · RAI</span>
-      </div>
-    </header>
-
-    <!-- ========== LINHA 1: GRÁFICOS ========== -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <!-- EVOLUÇÃO TRL -->
-      <div class="bg-white rounded-3xl shadow-xl p-6 border border-slate-100">
-        <h2 class="text-lg font-bold text-[#0f172a] flex items-center gap-2"><span class="w-2 h-2 bg-[#2563eb] rounded-full"></span> Evolução TRL</h2>
-        <div class="h-56 mt-2"><canvas id="chartTRL"></canvas></div>
-        <div class="flex justify-between text-xs text-slate-500 mt-1"><span>Sessão 03</span><span>Sessão 04</span><span>Sessão 05</span></div>
-      </div>
-      <!-- ALOCAÇÃO / RISCOS (rosca) -->
-      <div class="bg-white rounded-3xl shadow-xl p-6 border border-slate-100">
-        <h2 class="text-lg font-bold text-[#0f172a] flex items-center gap-2"><span class="w-2 h-2 bg-[#10b981] rounded-full"></span> Alocação de Recursos</h2>
-        <div class="h-56 mt-2"><canvas id="chartDonut"></canvas></div>
-        <div class="flex flex-wrap justify-center gap-4 text-xs text-slate-600 mt-1">
-          <span><span class="inline-block w-3 h-3 bg-[#2563eb] rounded-full mr-1"></span> P&D/Equipe</span>
-          <span><span class="inline-block w-3 h-3 bg-[#10b981] rounded-full mr-1"></span> Infraestrutura</span>
-          <span><span class="inline-block w-3 h-3 bg-[#f59e0b] rounded-full mr-1"></span> Consultorias</span>
-          <span><span class="inline-block w-3 h-3 bg-[#ef4444] rounded-full mr-1"></span> Contingência</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== LINHA 2: PAINEL DOS AGENTES ========== -->
-    <section>
-      <h2 class="text-2xl font-bold text-[#0f172a] mb-4 flex items-center gap-2">🧠 Painel dos Agentes Especialistas <span class="text-sm font-normal text-slate-400">(análise por domínio)</span></h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-        <!-- COLUNA 1: METAS & AVANÇOS (verde) -->
-        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
-          <div class="gradient-verde px-5 py-3 text-white font-bold text-sm flex items-center gap-2">🚀 Metas & Avanços</div>
-          <div class="p-4 space-y-4">
-            <div class="card-agente bg-slate-50 rounded-2xl p-4">
-              <div class="flex justify-between items-start"><span class="font-bold text-emerald-700">Agente Produto</span><span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Evolução técnica</span></div>
-              <p class="text-sm text-slate-600 mt-1">✅ Treinamento organoides concluído · foco em ablação (core)</p>
-              <p class="text-sm text-slate-600">⚠️ Múltiplas frentes; parceiro Embrapii pendente</p>
-              <div class="mt-2 text-xs bg-emerald-50 p-2 rounded-xl text-emerald-800"><span class="font-bold">🎯 Recomendação:</span> Definir requisitos técnicos do eletrodo</div>
-            </div>
-            <div class="card-agente bg-slate-50 rounded-2xl p-4">
-              <div class="flex justify-between items-start"><span class="font-bold text-emerald-700">Agente Mercado</span><span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Parcerias</span></div>
-              <p class="text-sm text-slate-600 mt-1">✅ Biominas/FAPMIG · P&D como serviço em prospecção</p>
-              <p class="text-sm text-slate-600">⚠️ Validação com setor privado ainda incipiente</p>
-              <div class="mt-2 text-xs bg-emerald-50 p-2 rounded-xl text-emerald-800"><span class="font-bold">🎯 Recomendação:</span> Montar pitch e testar com aceleradoras</div>
-            </div>
-            <div class="card-agente bg-slate-50 rounded-2xl p-4">
-              <div class="flex justify-between items-start"><span class="font-bold text-emerald-700">Agente Tecnologia</span><span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Capacitação</span></div>
-              <p class="text-sm text-slate-600 mt-1">✅ Treinamento organ-on-a-chip · alinhamento FDA/EMA</p>
-              <p class="text-sm text-slate-600">⚠️ Infraestrutura laboratorial limitada (UnB)</p>
-              <div class="mt-2 text-xs bg-emerald-50 p-2 rounded-xl text-emerald-800"><span class="font-bold">🎯 Recomendação:</span> Mapear novos espaços certificados</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- COLUNA 2: RISCOS & ATENÇÃO (vermelho) -->
-        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
-          <div class="gradient-vermelho px-5 py-3 text-white font-bold text-sm flex items-center gap-2">⚠️ Riscos & Atenção</div>
-          <div class="p-4 space-y-4">
-            <div class="card-agente bg-slate-50 rounded-2xl p-4">
-              <div class="flex justify-between items-start"><span class="font-bold text-red-700">Agente Finanças</span><span class="text-[10px] bg-red-100 text-red-800 px-2 py-0.5 rounded-full">Risco financeiro</span></div>
-              <p class="text-sm text-slate-600 mt-1">💰 R$ 2,77M captados, mas sem faturamento próprio</p>
-              <p class="text-sm text-slate-600">⚠️ Estrutura administrativa desproporcional ao montante</p>
-              <div class="mt-2 text-xs bg-red-50 p-2 rounded-xl text-red-800"><span class="font-bold">⚠️ Recomendação:</span> Plano de conversão em faturamento</div>
-            </div>
-            <div class="card-agente bg-slate-50 rounded-2xl p-4">
-              <div class="flex justify-between items-start"><span class="font-bold text-red-700">Agente Operações</span><span class="text-[10px] bg-red-100 text-red-800 px-2 py-0.5 rounded-full">Gargalo logístico</span></div>
-              <p class="text-sm text-slate-600 mt-1">📦 Treinamento concluído, mas laboratórios multiusuários com filas</p>
-              <p class="text-sm text-slate-600">⚠️ Consultor de processos contratado (4 meses)</p>
-              <div class="mt-2 text-xs bg-red-50 p-2 rounded-xl text-red-800"><span class="font-bold">⚠️ Recomendação:</span> Mapear infra para braço de pesquisa</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- COLUNA 3: PENDÊNCIAS & ADEQUAÇÕES (laranja/roxo) -->
-        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
-          <div class="gradient-laranja px-5 py-3 text-white font-bold text-sm flex items-center gap-2">📌 Pendências & Adequações</div>
-          <div class="p-4 space-y-4">
-            <div class="card-agente bg-slate-50 rounded-2xl p-4">
-              <div class="flex justify-between items-start"><span class="font-bold text-amber-700">Agente Pessoas</span><span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Talento</span></div>
-              <p class="text-sm text-slate-600 mt-1">👥 IA acelerando gestão · consultoria de processos</p>
-              <p class="text-sm text-slate-600">⚠️ Dependência de bolsistas; fundadora como gargalo</p>
-              <div class="mt-2 text-xs bg-amber-50 p-2 rounded-xl text-amber-800"><span class="font-bold">📌 Recomendação:</span> Apresentar diagnóstico do consultor</div>
-            </div>
-            <div class="card-agente bg-slate-50 rounded-2xl p-4">
-              <div class="flex justify-between items-start"><span class="font-bold text-amber-700">Agente Jurídico</span><span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Documental</span></div>
-              <p class="text-sm text-slate-600 mt-1">📄 Retificação de data na FAPDF pendente</p>
-              <p class="text-sm text-slate-600">⚠️ Ofício e e-mail para Juliana Caus necessário</p>
-              <div class="mt-2 text-xs bg-amber-50 p-2 rounded-xl text-amber-800"><span class="font-bold">📌 Recomendação:</span> Enviar e-mail e formalizar reprogramação</div>
-            </div>
+          <div>
+            <p class="font-bold text-emerald-700">🎯 Agente Mercado</p>
+            <span class="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Articulação (não comprovada)</span>
+            <p class="text-sm text-slate-600 mt-1">Arranjo Biominas + Farmavax com Embrapii (proposta); referência Nanovil; próxima reunião produto+mercado.</p>
+            <p class="text-xs mt-1"><span class="font-semibold">Recomendação:</span> reunião de produto/mercado na linha do tempo do equipamento.</p>
           </div>
         </div>
       </div>
 
-      <!-- SÍNTESE CEO -->
-      <div class="mt-6 bg-[#0f172a] text-white rounded-3xl shadow-xl p-6 border border-slate-700">
-        <div class="flex items-center gap-3"><span class="text-2xl">🧑‍💼</span><h3 class="text-xl font-bold">Síntese CEO · Evolução por área</h3></div>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-3 text-sm">
-          <div><span class="text-emerald-400">▲ Produto:</span> Avanço técnico (organoides)</div>
-          <div><span class="text-emerald-400">▲ Mercado:</span> Parcerias ativas</div>
-          <div><span class="text-emerald-400">▲ Finanças:</span> Clareza de R$ 2,77M</div>
-          <div><span class="text-amber-300">◉ Pessoas:</span> Diagnóstico em andamento</div>
-          <div><span class="text-emerald-400">▲ Operações:</span> Consultor dedicado</div>
-          <div><span class="text-amber-300">◉ Prestação:</span> Correção de data mapeada</div>
+      <!-- Coluna 2: Riscos & Atenção -->
+      <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-100">
+        <div class="bg-gradient-to-r from-red-500 to-red-600 p-4 text-white">
+          <p class="font-bold text-sm tracking-wide">COLUNA 2 · RISCOS &amp; ATENÇÃO</p>
         </div>
-        <div class="mt-3 text-xs text-slate-300 border-t border-slate-700 pt-2">“Manter ablação como core · estruturar P&D como serviço sem dispersão”</div>
-      </div>
-    </section>
-
-    <!-- ========== LINHA 2.5: PRESTAÇÃO DE CONTAS ========== -->
-    <section class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
-      <div class="gradient-roxo px-6 py-4 text-white flex flex-wrap items-center justify-between">
-        <div class="flex items-center gap-3"><span class="text-xl">📋</span><span class="font-bold">Agente Prestação de Contas</span></div>
-        <div class="flex items-center gap-3 text-sm"><span class="bg-white/20 px-3 py-1 rounded-full">Edital StartBSB · Subvenção</span><span class="bg-red-400/40 px-3 py-1 rounded-full text-xs font-bold">🔴 Prazo crítico</span></div>
-      </div>
-      <div class="p-5">
-        <!-- grid 4 colunas -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-          <div><span class="font-bold text-indigo-700">✅ Metas em Andamento</span>
-            <ul class="mt-1 text-slate-700 list-disc list-inside">
-              <li>✓ Meta 1: Treinamento organoides</li>
-              <li>⏳ Meta 2: Reprogramação cronograma</li>
-            </ul>
+        <div class="bg-white p-5 space-y-4">
+          <div>
+            <p class="font-bold text-red-700">⚠️ Agente Finanças</p>
+            <span class="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-700">Risco crítico</span>
+            <p class="text-sm text-slate-600 mt-1">~R$ 2,7 M captados sem faturamento próprio; subvenção ≠ receita/valuation (risco contábil).</p>
+            <p class="text-xs mt-1"><span class="font-semibold">Recomendação:</span> régua de tempo do produto associada a impacto financeiro; conversão do mútuo/diluição via rede Biominas.</p>
           </div>
-          <div><span class="font-bold text-red-600">❗ Riscos de Cumprimento</span>
-            <ul class="mt-1 text-slate-700 list-disc list-inside">
-              <li>❗ Erro de data no relatório</li>
-              <li>❗ Retificação via e-mail pendente</li>
-            </ul>
-          </div>
-          <div><span class="font-bold text-emerald-600">▲ Avanços vs Anterior</span>
-            <ul class="mt-1 text-slate-700 list-disc list-inside">
-              <li>▲ Prestações parciais entregues</li>
-              <li>▲ Automação IA usada</li>
-            </ul>
-          </div>
-          <div><span class="font-bold text-amber-600">📌 Ações Recomendadas</span>
-            <ul class="mt-1 text-slate-700 list-disc list-inside">
-              <li>📄 Ofício à FAPDF</li>
-              <li>🔐 Enviar docs ao consultor</li>
-            </ul>
+          <div>
+            <p class="font-bold text-red-700">⚠️ Agente Operações</p>
+            <span class="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">Gargalo infraestrutura</span>
+            <p class="text-sm text-slate-600 mt-1">Treinamento concluído; dependência de laboratórios de terceiros (filas/burocracia, sem suporte mecânica/eletrônica).</p>
+            <p class="text-xs mt-1"><span class="font-semibold">Recomendação:</span> traduzir proposta Embrapii/Farmavax em contratação após desenho/custos.</p>
           </div>
         </div>
-        <!-- tema crítico -->
-        <div class="mt-5 bg-[#0f172a] text-white p-4 rounded-2xl flex flex-wrap items-center justify-between">
-          <span>🎯 <span class="font-bold">TEMA CRÍTICO:</span> Retificação da data da Meta 2 no sistema FAPDF</span>
-          <span class="bg-[#2563eb] px-3 py-1 rounded-full text-xs font-mono">Subvenção: ~R$ 300k/mês</span>
-        </div>
-        <!-- recomendação final -->
-        <div class="mt-3 bg-slate-100 p-4 rounded-2xl italic text-slate-700 text-sm border-l-4 border-indigo-400">
-          “Apresentar ofício formal e e-mail de confirmação da retificação junto à FAPDF.”
-        </div>
       </div>
-    </section>
 
-    <!-- ========== LINHA 3: PLANO DE AVANÇO + PONTOS NÃO RESOLVIDOS ========== -->
-    <section class="bg-white rounded-3xl shadow-xl p-6 border border-slate-100">
-      <h2 class="text-xl font-bold text-[#0f172a] flex items-center gap-2">📌 Plano de Avanço & Pendências</h2>
-      <div class="grid md:grid-cols-2 gap-6 mt-3">
-        <div>
-          <h3 class="font-semibold text-emerald-700">▲ Avanços (Sessão 04 → 05)</h3>
-          <ul class="list-disc list-inside text-sm text-slate-700 space-y-1 mt-1">
-            <li>Produto: treinamento organoides concluído</li>
-            <li>Mercado: submissão Biominas/FAPMIG</li>
-            <li>Finanças: totalização R$ 2,77M</li>
-            <li>Pessoas: consultor de processos contratado</li>
-            <li>Operações: mapeamento de gargalos iniciado</li>
-          </ul>
+      <!-- Coluna 3: Pendências & Adequações -->
+      <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-100">
+        <div class="bg-gradient-to-r from-orange-500 to-purple-600 p-4 text-white">
+          <p class="font-bold text-sm tracking-wide">COLUNA 3 · PENDÊNCIAS &amp; ADEQUAÇÕES</p>
         </div>
-        <div>
-          <h3 class="font-semibold text-amber-700">⏳ Pontos não resolvidos</h3>
-          <ul class="list-disc list-inside text-sm text-slate-700 space-y-1 mt-1">
-            <li>Prestação de contas: retificação FAPDF</li>
-            <li>Finanças: estrutura para R$ 3M</li>
-            <li>Mercado/Produto: unidade Embrapii</li>
-            <li>Pessoas: transição de bolsistas</li>
-          </ul>
+        <div class="bg-white p-5 space-y-4">
+          <div>
+            <p class="font-bold text-purple-700">📌 Agente Pessoas</p>
+            <span class="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-700">Fundadora como gargalo</span>
+            <p class="text-sm text-slate-600 mt-1">Pessoa dedicada à gestão; decisão de não submeter editais (limite); dependência de bolsistas.</p>
+            <p class="text-xs mt-1"><span class="font-semibold">Recomendação:</span> resultados do consultor de processos + redistribuição de responsabilidades.</p>
+          </div>
+          <div>
+            <p class="font-bold text-purple-700">📌 Agente Prestação de Contas</p>
+            <span class="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">Adequação documental</span>
+            <p class="text-sm text-slate-600 mt-1">Start BSB parcial validado; Tecnova aprovado — aceleradora postergada (1 ano).</p>
+            <p class="text-xs mt-1"><span class="font-semibold">Recomendação:</span> submeter ao Catalisa; manter documentação cruzada com consultor.</p>
+          </div>
         </div>
       </div>
-    </section>
-
-    <!-- ========== LINHA 4: PIVOT ESTRATÉGICO ========== -->
-    <section class="bg-white rounded-3xl shadow-xl p-6 border border-slate-100">
-      <h2 class="text-xl font-bold text-[#0f172a] flex items-center gap-2">🔄 Pivot Estratégico</h2>
-      <div class="flex flex-wrap items-center justify-center gap-4 md:gap-8 mt-2 text-center">
-        <div class="bg-slate-100 px-6 py-4 rounded-2xl min-w-[140px]"><span class="font-bold text-slate-600">Antes</span><div class="text-sm">B2C · ablação isolada</div></div>
-        <span class="seta-unicode text-2xl text-[#2563eb]">➡️</span>
-        <div class="bg-slate-100 px-6 py-4 rounded-2xl min-w-[140px]"><span class="font-bold text-[#0f172a]">Depois</span><div class="text-sm">B2B · P&D + ablação core</div></div>
-        <span class="seta-unicode text-2xl text-[#2563eb]">🔁</span>
-        <div class="bg-[#0f172a] text-white px-6 py-4 rounded-2xl min-w-[140px]"><span class="font-bold">Modelo híbrido</span><div class="text-xs text-slate-300">serviços + produto</div></div>
-      </div>
-      <div class="mt-3 text-sm text-slate-500 text-center border-t border-slate-100 pt-3">“Pesquisa como Serviço (P&D) como linha, sem perder o foco na ablação.”</div>
-    </section>
-
-    <!-- ========== LINHA 5: PLANO DE AÇÃO + PERGUNTA ========== -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="bg-white rounded-3xl shadow-xl p-5 border-l-4 border-[#2563eb]">
-        <h3 class="font-bold text-[#0f172a] flex items-center gap-2"><span class="bg-[#2563eb] text-white text-xs px-2 py-0.5 rounded-full">P0</span> Imediato</h3>
-        <p class="text-sm text-slate-700 mt-1">📧 Enviar e-mail à FAPDF (Juliana Caus) para corrigir data do relatório.</p>
-      </div>
-      <div class="bg-white rounded-3xl shadow-xl p-5 border-l-4 border-[#10b981]">
-        <h3 class="font-bold text-[#0f172a] flex items-center gap-2"><span class="bg-[#10b981] text-white text-xs px-2 py-0.5 rounded-full">Médio</span> Prazo</h3>
-        <p class="text-sm text-slate-700 mt-1">📄 Enviar prestação de contas e requisitos técnicos para avaliação Embrapii.</p>
-      </div>
-      <div class="bg-white rounded-3xl shadow-xl p-5 border-l-4 border-[#f59e0b]">
-        <h3 class="font-bold text-[#0f172a] flex items-center gap-2"><span class="bg-[#f59e0b] text-white text-xs px-2 py-0.5 rounded-full">Estabilização</span></h3>
-        <p class="text-sm text-slate-700 mt-1">📈 Estruturar pitch P&D como serviço e agendar com Biominas.</p>
-      </div>
-    </section>
-
-    <!-- PERGUNTA ESTRATÉGICA -->
-    <div class="bg-[#0f172a] text-white rounded-3xl shadow-xl p-6 border border-slate-700">
-      <p class="text-sm font-light text-slate-300">❓ Pergunta estratégica para próxima reunião</p>
-      <p class="text-base md:text-lg font-medium italic mt-1">“Como estruturar comercial e juridicamente a oferta de Pesquisa como Serviço para empresas privadas sem comprometer a dedicação da equipe e o cronograma do produto principal de ablação?”</p>
     </div>
 
-    <!-- FOOTER -->
-    <footer class="text-xs text-slate-400 text-center border-t border-slate-200 pt-6 mt-4">Metala Saúde · Infográfico interativo baseado na Sessão 05 · 04/08/2026</footer>
-  </div>
+    <!-- Síntese CEO -->
+    <div class="bg-[#0f172a] text-white rounded-3xl p-6 shadow-xl mt-5">
+      <h3 class="text-lg font-bold mb-2">Síntese CEO — indicadores de evolução (painel qualitativo)</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-3">
+        <div><p class="text-xs text-slate-400">Produto</p><span class="text-sm font-semibold text-emerald-400">Avanço na articulação</span></div>
+        <div><p class="text-xs text-slate-400">Mercado</p><span class="text-sm font-semibold text-emerald-400">Avanço (não comprovado)</span></div>
+        <div><p class="text-xs text-slate-400">Finanças</p><span class="text-sm font-semibold text-red-400">Atenção crítica</span></div>
+        <div><p class="text-xs text-slate-400">Pessoas</p><span class="text-sm font-semibold text-amber-400">Processo (gargalo persiste)</span></div>
+        <div><p class="text-xs text-slate-400">Operações</p><span class="text-sm font-semibold text-emerald-400">Avanço</span></div>
+        <div><p class="text-xs text-slate-400">Prestação de Contas</p><span class="text-sm font-semibold text-emerald-400">Avanço formal</span></div>
+      </div>
+      <p class="text-sm text-slate-300 mt-4 leading-relaxed">O gargalo migrou de tecnologia para <strong>receita</strong>: a Metala gira ~R$ 2,7 M sem faturamento próprio. A parceria Embrapii é <em>proposta em avaliação</em>, não consolidada. Decisiono: focar em vendas / cenário de saída.</p>
+    </div>
+  </section>
 
-  <!-- ========== SCRIPTS CHART.JS ========== -->
-  <script>
-    (function() {
-      // --- GRÁFICO TRL (barras) ---
-      const ctxTRL = document.getElementById('chartTRL').getContext('2d');
-      new Chart(ctxTRL, {
-        type: 'bar',
-        data: {
-          labels: ['Sessão 03', 'Sessão 04', 'Sessão 05'],
-          datasets: [{
-            label: 'TRL',
-            data: [3, 4, 5],
-            backgroundColor: ['#2563eb', '#3b82f6', '#10b981'],
-            borderRadius: 6,
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                title: function(items) {
-                  return items[0].label;
-                }
-              }
-            }
-          },
-          scales: {
-            y: { beginAtZero: true, max: 7, grid: { color: '#e9edf4' } },
-            x: { grid: { display: false } }
-          }
-        }
-      });
+  <!-- Linha 2.5: Prestação de Contas & Aderência ao Edital -->
+  <section class="mb-8">
+    <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-100">
+      <div class="bg-gradient-to-r from-purple-700 to-indigo-600 p-5 text-white">
+        <p class="text-sm font-bold tracking-wide">AGENTE PRESTAÇÃO DE CONTAS</p>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <span class="text-xs px-2 py-1 rounded-full bg-white/20">Edital StartBSB · Subvenção Econômica</span>
+          <span class="text-xs px-2 py-1 rounded-full bg-white/20">Tecnova DF · FAPDF</span>
+        </div>
+      </div>
+      <div class="bg-white p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+            <p class="font-bold text-sm mb-2">✓ Metas em Andamento</p>
+            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+              <li>⏳ Organ-on-a-chip (Start BSB) — treinamento concluído</li>
+              <li>⏳ Tecnova DF aprovado — aceleradora postergada</li>
+            </ul>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+            <p class="font-bold text-sm mb-2">❗ Riscos de Cumprimento</p>
+            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+              <li>Formalizar prazo da aceleradora junto à FAPDF</li>
+              <li>Subvenção ≠ receita (risco contábil/fiscal)</li>
+            </ul>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+            <p class="font-bold text-sm mb-2">▲ Avanços vs Sessão Anterior</p>
+            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+              <li>Start BSB parcial validado pela consultoria</li>
+              <li>Tecnova aprovado na FAPDF</li>
+            </ul>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+            <p class="font-bold text-sm mb-2">📄 Ações Recomendadas</p>
+            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+              <li>📄 Submeter ao Catalisa</li>
+              <li>🔐 Cruzar documentação com consultor</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-4 bg-[#1e1b4b] text-white rounded-2xl p-4">
+          <p class="text-xs uppercase tracking-wide text-indigo-300">Tema crítico</p>
+          <p class="text-sm mt-1">Sem faturamento próprio frente a ~R$ 2,7 M de capital; subvenção não gera valor de mercado.</p>
+        </div>
+        <p class="text-sm italic text-slate-500 mt-3 bg-slate-100 p-3 rounded-2xl">Recomendação final: preparar submissão ao Catalisa (eletrodo) e manter a prestação de contas atualizada/cruzada com o consultor.</p>
+      </div>
+    </div>
+  </section>
 
-      // --- GRÁFICO ROSCA (alocação) ---
-      const ctxDonut = document.getElementById('chartDonut').getContext('2d');
-      new Chart(ctxDonut, {
-        type: 'doughnut',
-        data: {
-          labels: ['P&D/Equipe', 'Infraestrutura', 'Consultorias', 'Contingência'],
-          datasets: [{
-            data: [42, 28, 18, 12],
-            backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#ef4444'],
-            borderWidth: 0,
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '68%',
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                title: function(items) {
-                  // quebra de label se >16 caracteres (exemplo)
-                  const label = items[0].label;
-                  if (label.length > 16) {
-                    const mid = Math.ceil(label.length/2);
-                    return [label.slice(0, mid), label.slice(mid)];
-                  }
-                  return label;
-                }
-              }
-            }
-          }
-        }
-      });
-    })();
-  </script>
+  <!-- Linha 3: Pivot Estratégico -->
+  <section class="bg-white rounded-3xl p-6 shadow-xl border border-slate-100 mb-8">
+    <h2 class="text-xl font-bold mb-4">Pivot Estratégico</h2>
+    <div class="grid md:grid-cols-3 items-center gap-3 text-center">
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+        <p class="text-xs uppercase text-slate-400">Antes</p>
+        <p class="font-bold mt-1">Dependência de subvenção</p>
+        <p class="text-xs text-slate-500">fomento público / projetos</p>
+      </div>
+      <div class="text-3xl font-bold text-[#2563eb]">➜</div>
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+        <p class="text-xs uppercase text-slate-400">Depois</p>
+        <p class="font-bold text-[#2563eb] mt-1">Receita própria / saída</p>
+        <p class="text-xs text-slate-500">vendas, pesquisa como serviço, venda da empresa</p>
+      </div>
+    </div>
+    <div class="mt-5 flex items-center gap-3">
+      <span class="px-2 py-1 rounded-full bg-slate-200 text-slate-600 text-xs">pesquisa como serviço</span>
+      <span class="text-slate-400">➜ frente marginal, não avança o produto</span>
+    </div>
+  </section>
+
+  <!-- Linha 4: Plano de Ação + Pergunta -->
+  <section class="mb-8">
+    <h2 class="text-xl font-bold mb-4">Plano de Ação para a Próxima Sessão</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-3xl p-5 shadow-xl border border-slate-100">
+        <span class="px-2 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold">Prioridade 0</span>
+        <p class="font-bold mt-3">Linha do tempo do produto</p>
+        <p class="text-sm text-slate-600 mt-1">Mapear a evolução da empresa (gravação + IA) e preparar a reunião de produto/mercado.</p>
+      </div>
+      <div class="bg-white rounded-3xl p-5 shadow-xl border border-slate-100">
+        <span class="px-2 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">Médio prazo</span>
+        <p class="font-bold mt-3">Desenho experimental + custos</p>
+        <p class="text-sm text-slate-600 mt-1">Fechar desenho/custos da proposta Embrapii e decidir material (foco em PI).</p>
+      </div>
+      <div class="bg-white rounded-3xl p-5 shadow-xl border border-slate-100">
+        <span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Estabilização</span>
+        <p class="font-bold mt-3">Estratégia de receita/saída</p>
+        <p class="text-sm text-slate-600 mt-1">Usar a rede Biominas (conversão do mútuo, capital/cliente) e avaliar cenário de saída.</p>
+      </div>
+    </div>
+    <div class="bg-[#0f172a] text-white rounded-3xl p-6 shadow-xl mt-5">
+      <p class="text-xs uppercase text-slate-400">Pergunta estratégica</p>
+      <p class="font-semibold text-lg mt-2 leading-snug">"Como estruturar a linha do tempo do equipamento principal e a estratégia de receita para que a Metala saia da dependência de subvenção — e em que condições ela consideraria um cenário de saída via venda?"</p>
+    </div>
+  </section>
+
+  <footer class="text-xs text-slate-400 text-center pt-4 border-t border-slate-200">
+    Gerado a partir do vault Obsidian · <span class="italic">Relatorio Sessao 06 Metala Saúde</span> · seguindo o Prompt Design para Mentoria · 28/08/2026
+  </footer>
+
+</div>
+
+<script>
+const PALETA = { azul:'#2563eb', escuro:'#0f172a', vermelho:'#ef4444', verde:'#10b981', amber:'#f59e0b', indigo:'#4f46e5', slate:'#64748b' };
+
+// Evolução TRL
+new Chart(document.getElementById('chartTrl'), {
+  type:'bar',
+  data:{ labels:['TRL inicial','TRL atual'], datasets:[{ label:'TRL', data:[4,5], backgroundColor:[PALETA.slate,PALETA.azul] }] },
+  options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ beginAtZero:true, max:9, ticks:{ callback:(v)=>'TRL '+v } } }, plugins:{ legend:{ display:false } } }
+});
+
+// Recursos / Riscos (demonstrado)
+new Chart(document.getElementById('chartRecursos'), {
+  type:'doughnut',
+  data:{ labels:['Capital captado (~R$ 2,7 M)','Faturamento próprio (R$ 0)'],
+    datasets:[{ data:[1,0], backgroundColor:['#2563eb','#ef4444'] }] },
+  options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom' } } }
+});
+</script>
 </body>
 </html>
